@@ -3,6 +3,7 @@ package utils
 import (
 	"io"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -43,4 +44,32 @@ func IntMin(a, b int) int {
 	}
 
 	return b
+}
+
+func ToInt(s string) int {
+	n, err := strconv.Atoi(strings.TrimSpace(s))
+	if err != nil {
+		panic(err)
+	}
+
+	return n
+}
+
+func IntLookup(arr []int) func(int) bool {
+	lookup := map[int]bool{}
+	for _, n := range arr {
+		lookup[n] = true
+	}
+
+	return func(n int) bool {
+		return lookup[n]
+	}
+}
+
+func IntPow(a, b int) int {
+	if b == 0 {
+		return 1
+	}
+
+	return a * IntPow(a, b-1)
 }
